@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tienda de Archivos</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                "primary": "#ea2a33",
+                "background-light": "#f8f6f6",
+                "background-dark": "#211111",
+                },
+                fontFamily: {
+                "display": ["Manrope", "sans-serif"]
+                },
+                borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+            },
+        }
+    </script>
+<style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-[#181111] dark:text-white font-display">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto bg-background-light dark:bg-background-dark border-x border-gray-100 dark:border-gray-800 shadow-xl">
+<!-- Header -->
+<header class="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-gray-100 dark:border-gray-800 px-4 py-3 flex items-center justify-between">
+<h2 class="text-xl font-bold leading-tight tracking-tight text-[#181111] dark:text-white">Catálogo</h2>
+<div class="relative">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-[#181111] dark:text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;">shopping_cart</span>
+</button>
+<div class="absolute top-1 right-1 w-2.5 h-2.5 bg-primary rounded-full border-2 border-white dark:border-[#211111]"></div>
+</div>
+</header>
+<!-- Search Bar -->
+<div class="px-4 py-3 bg-background-light dark:bg-background-dark">
+<div class="flex w-full items-center rounded-lg bg-white dark:bg-[#2a1a1a] shadow-sm ring-1 ring-gray-900/5 dark:ring-white/10 h-12">
+<div class="flex items-center justify-center pl-4 pr-2 text-gray-400">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;">search</span>
+</div>
+<input class="w-full bg-transparent border-none focus:ring-0 text-sm font-medium text-[#181111] dark:text-white placeholder:text-gray-400 h-full" placeholder="Buscar archivos (STL, PDF...)"/>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-2 px-4 py-2 overflow-x-auto no-scrollbar items-center">
+<button class="flex shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary py-2 px-5 shadow-sm transition-transform active:scale-95">
+<p class="text-white text-sm font-bold leading-normal">Todos</p>
+</button>
+<button class="flex shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-[#2a1a1a] ring-1 ring-gray-200 dark:ring-gray-700 py-2 px-5 transition-transform active:scale-95">
+<p class="text-[#181111] dark:text-gray-200 text-sm font-medium leading-normal">STL</p>
+</button>
+<button class="flex shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-[#2a1a1a] ring-1 ring-gray-200 dark:ring-gray-700 py-2 px-5 transition-transform active:scale-95">
+<p class="text-[#181111] dark:text-gray-200 text-sm font-medium leading-normal">PDF</p>
+</button>
+<button class="flex shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-[#2a1a1a] ring-1 ring-gray-200 dark:ring-gray-700 py-2 px-5 transition-transform active:scale-95">
+<p class="text-[#181111] dark:text-gray-200 text-sm font-medium leading-normal">Planos</p>
+</button>
+<button class="flex shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-[#2a1a1a] ring-1 ring-gray-200 dark:ring-gray-700 py-2 px-5 transition-transform active:scale-95">
+<p class="text-[#181111] dark:text-gray-200 text-sm font-medium leading-normal">E-books</p>
+</button>
+</div>
+<!-- Product Grid -->
+<div class="flex-1 p-4">
+<div class="grid grid-cols-2 gap-4">
+<!-- Product Card 1 -->
+<div class="group flex flex-col gap-3">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-white dark:bg-[#2a1a1a] shadow-sm">
+<!-- Image -->
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="3D printed geometric mate cup on a table" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCqEp0tdgD2Agk6o7yw98fD-WnvkpJabyj5i5-1uUCmnKfnm_aERdZGsLa3WjKKoDJqITJPZDN88kF9K_SaCHO26aH5eqrGs-KA_xea2hFgAhBrLWrfYw1EikRv8OY5EmmGLReM43HwkK38gqrltEjGYYhxzVK05CJtev7K2Vmx0GEF4Mv1S0-kTaz1CORv9X9Oca_fJ6UZqtGWbp8NxDNCFDpAosZLSJgIWzXDu88_MByHVfYMj4Et6u2rPM-Fx_O-Pq56__u2lQQW");'></div>
+<!-- File Type Badge -->
+<div class="absolute top-2 left-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold text-white tracking-wider uppercase">STL</div>
+<!-- Add to Cart Button -->
+<button class="absolute bottom-2 right-2 h-9 w-9 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;">add_shopping_cart</span>
+</button>
+</div>
+<div class="px-1">
+<div class="flex justify-between items-start gap-2">
+<h3 class="text-[#181111] dark:text-white text-sm font-bold leading-tight line-clamp-2">Mate Geométrico Low Poly</h3>
+</div>
+<p class="text-primary text-base font-extrabold leading-normal mt-1">$ 1.200</p>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group flex flex-col gap-3">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-white dark:bg-[#2a1a1a] shadow-sm">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Technical guide manual cover for 3D printing" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBVFkJFniCIDnH-x4hJsFDfGEQKyHBWjQJmCoHGtMM46TXRs2pXNn78q7mP4JAKCud3-BC7hdZT7ClH7Zx2XCZcnwAakAAQGSa7HB_AVOeUBgAl8VGVdbmjNbTsM6bjHQZurVTvuwjTg-xT_55LqB-z9Yv8Sz0YaLoiC0XYPnKgDroI3kgAHjSXo6QZKwvTCrD2WpDlFKe-7OfBVnATezeD6KkEVFBKDFd2v7cF7XiJwQKUW1nxyJR_LP6_Hm5LjQMXMdqnvvdvmRY0");'></div>
+<div class="absolute top-2 left-2 bg-primary/90 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold text-white tracking-wider uppercase">PDF</div>
+<button class="absolute bottom-2 right-2 h-9 w-9 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;">add_shopping_cart</span>
+</button>
+</div>
+<div class="px-1">
+<h3 class="text-[#181111] dark:text-white text-sm font-bold leading-tight line-clamp-2">Guía de Impresión 3D - Experto</h3>
+<p class="text-primary text-base font-extrabold leading-normal mt-1">$ 4.500</p>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group flex flex-col gap-3">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-white dark:bg-[#2a1a1a] shadow-sm">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Action figure toy superhero on display" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuARl5bXCS0Fjq4BLANtAvN0o5FWhUP2UDXgFotNrogHTmNLEXGpQAc4DcliHNQrtThQSOIakKcG2s5q9_nor_WqFaUlucz8MVZAOtSOBsdgpPL0_FkOFCC4d6DPN6eKBMW-CC4CDRO6fqQEB5VwAK8c3qiro5AjoDtWCh0rXNhw8YS7B0faoghQya-fqX999KQ5ClQaMSjmIWrO0lf8i4q1jLw8QlhppRvIfCApL8xLXLyFKa5YKlOq2B_23bYAhrGuBPRexxGA6-wr");'></div>
+<div class="absolute top-2 left-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold text-white tracking-wider uppercase">STL</div>
+<button class="absolute bottom-2 right-2 h-9 w-9 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;">add_shopping_cart</span>
+</button>
+</div>
+<div class="px-1">
+<h3 class="text-[#181111] dark:text-white text-sm font-bold leading-tight line-clamp-2">Héroe Argentino Coleccionable</h3>
+<p class="text-primary text-base font-extrabold leading-normal mt-1">$ 2.800</p>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group flex flex-col gap-3">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-white dark:bg-[#2a1a1a] shadow-sm">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Modern headphone stand on wooden desk" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCRujERj-YmtnelQkN2SkAof4zETj3IpuIWkfPslgO1AnNS00M5bD0wm5emK6XUEpMFrNeR-eVHqwJ59saHvYLNhcLA1AkQkeVxvoQK6azkos_r6PmfYPzCu1fKcJSa9ZPzjBqgus19GKg1hjVn9ngg8w03v8QHN6261Ga0M9FSwuTDBpuoR4vsUPiJvPsp5yFUJ2hjPlHDULcgOf8DCR7vqI2K2X0_pbKrJieTFRWm0Z5KxBENu390qXNVyhetQhazPSHmhHXdQxdJ");'></div>
+<div class="absolute top-2 left-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold text-white tracking-wider uppercase">STL</div>
+<button class="absolute bottom-2 right-2 h-9 w-9 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;">add_shopping_cart</span>
+</button>
+</div>
+<div class="px-1">
+<h3 class="text-[#181111] dark:text-white text-sm font-bold leading-tight line-clamp-2">Soporte Auriculares Minimalista</h3>
+<p class="text-primary text-base font-extrabold leading-normal mt-1">$ 800</p>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="group flex flex-col gap-3">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-white dark:bg-[#2a1a1a] shadow-sm">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Small succulent plants in geometric pots" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuANuRhhJ1KlB2BGyWPvyNXHe9CmFzWoJ2LmifeiQtnIxnivGT9URNBtqEMhhJMnYKMtwp_noGOEkYyIemC79McNCLIRiMHBXK8asKNASEu00S3JJrXVNzmh8A3-VUgAP_yx64FPf1B2-KgfsjBLgOu8wO15Lti3BLEL_hxBoZQ5QqSC_eVvfaO8nyNCaHelq2vBk2b5Cwf3zfpVfyhGTSm0f40W_8LhE0yFRTBNQUtao2z_ObOTSuSqjq0b9mq6aaG99Ld9HDl_Iv0R");'></div>
+<div class="absolute top-2 left-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold text-white tracking-wider uppercase">STL</div>
+<button class="absolute bottom-2 right-2 h-9 w-9 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;">add_shopping_cart</span>
+</button>
+</div>
+<div class="px-1">
+<h3 class="text-[#181111] dark:text-white text-sm font-bold leading-tight line-clamp-2">Pack Macetas Low Poly (x5)</h3>
+<p class="text-primary text-base font-extrabold leading-normal mt-1">$ 3.200</p>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="group flex flex-col gap-3">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-white dark:bg-[#2a1a1a] shadow-sm">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Abstract blue digital patterns" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHJVgWKlGru3KxxOmFeHMj3UlS92rKvn6Naq4_knC4G1ccBeUh2zq2zADmXbmzU-V3vENczSYUQDnSwEXcP07sq1Ekrocq4lrEyW8ZIKeHGpdtqKwE61rIGqJQNqmeu6TYx7m31l5enTIQxB5b-R2qEf1y4ySCmsy2fraABZJg4-SzV7qghMKk54423t2I4dvgtLgBNwg2ZzkJbIb62BDaFyVq8RMUyGQrzpMJ1j68Dl7emt8qMBLisrreGsg8nuAi8TU2T_guk8KA");'></div>
+<div class="absolute top-2 left-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold text-white tracking-wider uppercase">STL</div>
+<button class="absolute bottom-2 right-2 h-9 w-9 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;">add_shopping_cart</span>
+</button>
+</div>
+<div class="px-1">
+<h3 class="text-[#181111] dark:text-white text-sm font-bold leading-tight line-clamp-2">Llavero Personalizado</h3>
+<p class="text-primary text-base font-extrabold leading-normal mt-1">$ 500</p>
+</div>
+</div>
+</div>
+<!-- Spacer for bottom nav visibility -->
+<div class="h-20 w-full"></div>
+</div>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 z-30 w-full max-w-md bg-white dark:bg-[#1a0f0f] border-t border-gray-100 dark:border-gray-800 pb-safe">
+<div class="flex justify-around items-center px-2 py-3">
+<a class="flex flex-col items-center gap-1 min-w-[64px] group" href="#">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500 group-hover:text-primary transition-colors" style="font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;">home</span>
+<span class="text-[10px] font-medium text-gray-400 dark:text-gray-500 group-hover:text-primary transition-colors">Inicio</span>
+</a>
+<a class="flex flex-col items-center gap-1 min-w-[64px]" href="#">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;">grid_view</span>
+<span class="text-[10px] font-bold text-primary">Catálogo</span>
+</a>
+<a class="flex flex-col items-center gap-1 min-w-[64px] group" href="#">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500 group-hover:text-primary transition-colors" style="font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;">favorite</span>
+<span class="text-[10px] font-medium text-gray-400 dark:text-gray-500 group-hover:text-primary transition-colors">Favoritos</span>
+</a>
+<a class="flex flex-col items-center gap-1 min-w-[64px] group" href="#">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500 group-hover:text-primary transition-colors" style="font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;">person</span>
+<span class="text-[10px] font-medium text-gray-400 dark:text-gray-500 group-hover:text-primary transition-colors">Perfil</span>
+</a>
+</div>
+</nav>
+</div>
+</body></html>
